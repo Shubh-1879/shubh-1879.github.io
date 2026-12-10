@@ -1,281 +1,620 @@
-<style>
-  body {
-    background-color: #0f0f14;
-    color: #f5f5f5;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    margin: 40px;
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Agarwal | Independent Research Mentor & Academic Writing Coach</title>
+  <meta name="description" content="Independent research mentorship and scientific writing coaching in Mathematics, Computer Science, and Physics for high school students globally.">
+  <meta name="theme-color" content="#f7f6f2">
 
-  h1 {
-    color: #ffcc70;
-    font-size: 2.4em;
-    margin-bottom: 0.2em;
-  }
-  button {
-  background-color: #222;
-  color: #f5f5f5;
-  border: 1px solid #555;
-  border-radius: 5px;
-  padding: 6px 10px;
-  cursor: pointer;
-}
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:title" content="Shubham Agarwal | Research Mentor & Academic Writing Coach">
+  <meta property="og:description" content="Structured academic guidance and writing mentorship in Mathematics, Computer Science, and Physics for motivated high school students.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://Shubh-1879.github.io/">
+  <meta property="og:image" content="https://Shubh-1879.github.io/shubham-portrait.png">
 
-button:hover {
-  background-color: #444;
-}
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23254a3e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f7f6f2'>SA</text></svg>">
 
-  h2 {
-    color: #8be9fd;
-    font-weight: normal;
-    margin-top: 0;
-  }
-
-  h3 {
-    color: #50fa7b;
-    margin-top: 2em;
-  }
-
-  h4 {
-    color: #bd93f9;
-    margin-top: 1.5em;
-  }
-
-  p {
-    max-width: 900px;
-  }
-
-  img {
-    margin: 15px 20px 15px 0;
-    border: 2px solid #444;
-    border-radius: 6px;
-  }
-
-  hr {
-    border: none;
-    height: 1px;
-    background: #333;
-    margin: 40px 0;
-  }
-</style>
-
-
-<div class="page-header">
-  <h1>Computer Vision — Assignment 0</h1>
-  <h2>Submission Page</h2>
-  <p class="author">
-    Shubham Agarwal<br>
-    shubham.agarwal_phd24@ashoka.edu.in
-  </p>
-</div>
-
-<hr>
-
-
-<hr>
-
-<h3>Problem 1: Portrait Perspective (1× vs 3x vs 5×)</h3>
-
-<p> I took three photographs of the same person (my sister) using : 1×, 3×, and 5× zoom. The goal was to keep the face approximately the same size in the image while changing the distance between the camera and the subject.
-</p>
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
   
-<p><b>1× (close to subject):</b></p>
-<img src="1769664107658.jpg" width="500">
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --white: #fffefa;
+      --ink: #162420;
+      --muted: #596560;
+      --line: #dfe3dc;
+      --green: #254a3e;
+      --green-light: #e6ede8;
+      --accent: #1e3b32;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
 
-<p> 
-In the 1× image, the camera was placed very close to the subject. Even though the face fills a similar portion of the frame, the image appears noticeably distorted. Facial features closer to the camera, such as the nose, appear larger, while features farther away, such as the ears, appear smaller. This happens because different parts of the face are at significantly different distances from the camera, causing strong perspective effects.
-</p>
-
-<p><b>3× (away with 3x zoom):</b></p>
-<img src="1769664107634.jpg" width="500">
-
-<p> In the 3× image, the camera is slightly farther away and zoom is used to maintain the same framing. The distortion is reduced compared to the 1× image, but some perspective effects are still visible.</p>
-
-<p><b>5× (farther away with 5x zoom):</b></p>
-<img src="1769664107599.jpg" width="500">
-
-<p>
-In the 5× image, the camera is placed several feet away and a higher zoom is used to keep the face size similar. In this case, the face looks much more natural and proportionate. The reason is that when the camera is far from the subject, the relative depth differences between facial features become small compared to the camera–subject distance. As a result, the projection becomes closer to orthographic, reducing perspective distortion.
-</p>
-<p>
-These images demonstrate how perspective distortion is primarily controlled by camera distance, not zoom. Zoom only affects the field of view, while distance of camera from the subject determines how depth differences are projected onto the image. This is why portraits taken from farther away with zoom generally look more realistic than close-up wide-angle photos.
-</p>
-
-<a href="https://github.com/Shubh-1879/shubh-1879.github.io/issues/1"
-   target="_blank">
-   Vote on GitHub (👍 / 👎)
-</a>
-
-
-
-<h3>Problem 2: Perspective Compression in an Urban Scene (1× vs 3x)</h3>
-
-<p> I took photographs of a fire hose box on University Campus using two different camera setups while keeping the apparent size of the scene approximately the same.
-</p>
-
-<p><b>1× (away with 3x zoom):</b></p>
-<img src="2.jpg" width="500">
-
-  
-<p>In the first image, I stood far away from the scene and used zoom to frame it. This image appears visually flattened or compressed. Objects at different depths along the campus—such as buildings, poles, or trees appear closer together than they actually are.</p>
-
-
-<p><b>1× (close to subject - 1x):</b></p>
-<img src="1.jpg" width="500">
-  
-<p>In the second image, I walked closer to the scene and took the photograph without zoom. Although the scene appears similar in size, the depth relationships are much more pronounced. Objects closer to the camera appear significantly larger than those farther away, and the spacing between elements in the image becomes more evident.</p>
-
-<p>This difference occurs because perspective distortion depends on the distance between the camera and the scene, not on zoom. When the camera is far away, depth differences along the street are small relative to the camera distance, causing depth to be compressed. When the camera is closer, these depth differences become significant, resulting in stronger perspective effects.</p>
-
-<a href="https://github.com/Shubh-1879/shubh-1879.github.io/issues/2"
-   target="_blank">
-   Vote on GitHub (👍 / 👎)
-</a>
-
-
-
-
-
-<h3>Problem 3: Perspective vs Approximate Orthographic Projection</h3>
-
-<p>
-I captured two images of a rectangular table containing clear straight edges.
-The goal was to compare perspective projection with an approximate orthographic projection
-using different camera settings.
-</p>
-
-<h4>Perspective Projection (Camera Close to Scene)</h4>
-<img src="Screenshot 2026-01-29 123949.png" width="500">
-
-<p>
-In this image, the camera was placed relatively close to the scene with no zoom.
-The red lines highlight straight edges in the scene. Although these edges are parallel in
-the real world, they clearly appear to converge in the image. This convergence is a result
-of perspective projection, where objects farther from the camera are projected to smaller
-sizes, causing parallel lines to meet at vanishing points.
-</p>
-
-<h4>Approximate Orthographic Projection (Camera Far with 3x Zoom)</h4>
-<img src="Screenshot 2026-01-29 123942.png" width="500">
-
-<p>
-In this image, the camera was placed farther away from the scene, and 3x zoom was used to maintain a similar framing. The red lines drawn
-along the same types of edges are not perfectly parallel, but they are noticeably less
-convergent compared to the perspective projection image.
-</p>
-
-<p>
-This occurs because a true orthographic projection cannot be achieved using a standard
-camera. However, increasing the camera distance reduces the effect of depth variation
-relative to the camera distance, making the projection behave more like an orthographic
-projection. As a result, parallel edges appear much less convergent, with significantly reduced
-perspective distortion.
-</p>
-
-<hr>
-<a href="https://github.com/Shubh-1879/shubh-1879.github.io/issues/3"
-   target="_blank">
-   Vote on GitHub (👍 / 👎)
-</a>
-
-
-<hr style="border: 1px solid #444;">
-<section id="assignment-2" style="background-color: #1e1e1e; color: #e0e0e0; font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.7; max-width: 1000px; margin: 40px auto; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
     
-    <h1 style="color: #61afef; border-bottom: 2px solid #3e4451; padding-bottom: 15px; margin-top: 0;">Assignment 2: Corners, Features, and a Pesky Tree</h1>
+    a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
 
-    <p style="font-style: italic; color: #abb2bf;">By Shubham Agarwal (Shubh)</p>
+    .wrap { width: min(1140px, calc(100% - 48px)); margin: auto; }
 
-    <article style="margin-bottom: 50px;">
-        <h2 style="color: #d19a66; border-left: 4px solid #d19a66; padding-left: 15px;">Part A: Hunting for Corners at Ashoka</h2>
-        <p>
-            For the first half of this assignment, I headed out and took a high-res photo of one of the buildings here at <strong>Ashoka University</strong>. I was looking for something with plenty of sharp, geometric lines; perfect for testing a corner detector.
-        </p>
-        <div style="text-align: center; margin: 30px 0;">
-            <img src="original_img.png" alt="Original Image" style="width: 100%; border-radius: 8px; border: 1px solid #3e4451;">
+    /* Top Navigation */
+    .topbar {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+    }
+    .brand span { color: var(--green); font-weight: 600; }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    nav a:hover { color: var(--green); }
+    .nav-cta {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .nav-cta:hover { border-color: var(--green); background: var(--green-light); }
+
+    /* Hero Section */
+    .hero { padding: 90px 0 80px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font: normal clamp(42px, 5.5vw, 68px)/1.08 var(--serif);
+      letter-spacing: -1.8px;
+      margin: 10px 0 24px;
+    }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--green); }
+    .lead { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 580px; margin-bottom: 32px; }
+    
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--green);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #b3beb7;
+    }
+    .btn.secondary:hover { background: rgba(37, 74, 62, 0.05); border-color: var(--green); }
+
+    .hero-img-container {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      border: 1px solid var(--line);
+      background: #e8eae4;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(22, 36, 32, 0.92);
+      backdrop-filter: blur(4px);
+      padding: 14px 18px;
+      color: #e6ede8;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Trust Strip */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; background: var(--white); }
+    .strip-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+    .strip strong { color: var(--ink); font-weight: 600; }
+
+    /* Section Layout */
+    .section { padding: 90px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 0.65fr 1.35fr; gap: 60px; margin-bottom: 48px; }
+    .kicker { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--green); font-weight: 700; }
+    .section h2 { font: normal clamp(32px, 3.8vw, 44px)/1.15 var(--serif); letter-spacing: -0.8px; margin: 0; }
+    .section-intro { color: var(--muted); font-size: 16px; max-width: 680px; margin: 14px 0 0; line-height: 1.65; }
+
+    /* About Section */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; }
+    .about-text p { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+    .about-sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .quote-box {
+      border-left: 3px solid var(--green);
+      padding: 6px 0 6px 24px;
+    }
+    .quote-box p { font: italic 21px/1.45 var(--serif); color: var(--green); margin: 0; }
+    .quote-author { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px; color: var(--muted); }
+
+    /* Mentorship Services */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1px solid var(--line); padding: 32px 28px; border-radius: 4px; display: flex; flex-direction: column; }
+    .card .num { font-family: var(--serif); font-size: 16px; color: var(--green); font-weight: 500; }
+    .card h3 { font: normal 21px/1.3 var(--serif); margin: 18px 0 10px; font-weight: 500; }
+    .card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+    /* Program Architecture */
+    .prog-track { background: var(--white); border: 1px solid var(--line); padding: 40px; border-radius: 6px; margin-top: 40px; }
+    .prog-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+    .prog-title h4 { font: normal 24px var(--serif); margin: 0 0 6px; }
+    .prog-tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; background: var(--green-light); color: var(--green); padding: 4px 10px; border-radius: 3px; font-weight: 600; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step { position: relative; }
+    .step-num { font: italic 22px var(--serif); color: var(--green); margin-bottom: 8px; font-weight: 500; }
+    .step h5 { font-size: 14.5px; font-weight: 600; margin: 0 0 6px; }
+    .step p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+    /* Timeline & Experience */
+    .timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .item { padding: 32px 28px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+    .item .date { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green); font-weight: 700; }
+    .item h3 { font: normal 22px var(--serif); margin: 12px 0 4px; font-weight: 500; }
+    .item .org { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
+    .item p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+    .item ul { padding-left: 18px; margin: 0; font-size: 13px; color: var(--muted); }
+    .item li { margin-bottom: 6px; }
+
+    /* Academic Background Cards */
+    .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cred-card { background: var(--white); border-top: 2px solid var(--green); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px; border-radius: 0 0 4px 4px; }
+    .cred-card h4 { font: normal 18px var(--serif); margin: 0 0 8px; font-weight: 500; }
+    .cred-card .sub { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); font-weight: 600; margin-bottom: 10px; }
+    .cred-card p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+    /* Parents Section */
+    .parents-note { background: var(--green-light); border-radius: 6px; padding: 40px; display: grid; grid-template-columns: 0.3fr 1.7fr; gap: 32px; align-items: center; margin-top: 32px; border: 1px solid #d4ded6; }
+    .parents-badge { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--green); border-right: 1px solid #c2cec5; padding-right: 20px; }
+    .parents-note p { font-size: 13.5px; color: var(--green); margin: 0; line-height: 1.6; }
+
+    /* FAQ Section */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+    .faq-item h4 { font: normal 18px var(--serif); margin: 0 0 8px; font-weight: 500; color: var(--ink); }
+    .faq-item p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+    /* Contact & Form Section */
+    .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; padding: 20px 0; }
+    .contact-info h2 { font: normal clamp(32px, 3.8vw, 42px)/1.15 var(--serif); margin: 12px 0 16px; }
+    .contact-info p { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+    
+    .contact-methods { display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px; }
+    .method-card { background: var(--white); border: 1px solid var(--line); padding: 20px; border-radius: 4px; display: flex; flex-direction: column; gap: 6px; }
+    .method-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); font-weight: 700; }
+    .method-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .method-val { font-size: 13.5px; color: var(--muted); }
+    .method-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); margin-top: 6px; }
+    .method-link:hover { color: var(--accent); text-decoration: underline; }
+
+    .form-box { background: var(--white); border: 1px solid var(--line); padding: 40px; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.02); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; color: var(--ink); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--green);
+    }
+    .form-submit { width: 100%; justify-content: center; padding: 14px; font-size: 14px; font-weight: 600; }
+
+    /* Footer & Disclaimer */
+    .footer { padding: 40px 0 50px; }
+    .footer-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; font-size: 13px; color: var(--muted); }
+    .footer-disclaimer { font-size: 11px; color: #76807a; line-height: 1.6; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 20px; }
+
+    /* Responsiveness */
+    @media(max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+      .hero-img-container { max-width: 380px; order: -1; }
+      .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: 1fr; }
+      .cred-grid { grid-template-columns: repeat(2, 1fr); }
+      .faq-grid { grid-template-columns: 1fr; gap: 24px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .parents-note { grid-template-columns: 1fr; gap: 12px; }
+      .parents-badge { border-right: none; border-bottom: 1px solid #c2cec5; padding-right: 0; padding-bottom: 12px; }
+    }
+    @media(max-width: 580px) {
+      .topbar { height: 70px; }
+      nav { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .cred-grid { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap topbar">
+    <a class="brand" href="#top">Shubham <span>Agarwal</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#experience">Experience</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Schedule Intro Call</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Independent Research Mentor & Academic Writing Coach</div>
+        <h1>Make your curiosity <em>research-ready.</em></h1>
+        <p class="lead">I work with motivated students exploring mathematics, computer science, and physics—helping them formulate rigorous questions, develop research workflows, and communicate technical ideas with clarity.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Book introductory call</a>
+          <a class="btn secondary" href="#mentorship">Explore mentorship tracks</a>
+        </div>
+      </div>
+      <div class="hero-img-container">
+        <!-- Save your studio portrait in the same folder as index.html named shubham-portrait.png -->
+        <img src="shubham-portrait.png" alt="Shubham Agarwal — Independent Research Mentor and Academic Writing Coach">
+        <div class="img-caption">Shubham Agarwal · Independent Research Mentor</div>
+      </div>
+    </section>
+
+    <!-- Credibility Strip -->
+    <div class="strip"><div class="wrap strip-inner">
+      <span><strong>St. Stephen's College</strong> · B.Sc. (Hons.) Mathematics (CGPA 8.79)</span>
+      <span><strong>Ashoka University</strong> · Computer Science (Int. PhD / M.Sc. Track)</span>
+      <span><strong>Inria–I3S, France</strong> · NLP Research Internship</span>
+      <span><strong>Rise Research</strong> · Academic Writing Coach</span>
+    </div></div>
+
+    <!-- Section 1: About -->
+    <section class="section" id="about"><div class="wrap">
+      <div class="section-head">
+        <div class="kicker">01 / About</div>
+        <div>
+          <h2>Research is about learning how to ask better questions.</h2>
+          <p class="section-intro">My background spans pure mathematics, computational science, and natural language processing. Alongside my research, I help students develop the critical reading, analytical, and writing habits essential for original research.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I graduated with a B.Sc. (Hons.) in Mathematics from St. Stephen's College, University of Delhi, with a minor concentration in Computer Science. Twice awarded the Professor Nagpaul Research Fellowship, I went on to join the Integrated PhD programme in Computer Science at Ashoka University, where I am currently completing my M.Sc. thesis focusing on natural language processing.</p>
+          <p>My own research exposure includes machine learning applications in astrophysics (Galaxy Zoo 2 Challenge) and computational linguistics. During my research internship at Inria–I3S (France) with the MARIANNE team, I worked on multilingual argument mining and contributed to <em>Vartav</em>, a Hindi-language NLP resource.</p>
+          <p>As a writing coach and former university teaching fellow, I believe research mentorship isn't about feeding answers—it is about equipping students with the tools to reason, structure, and revise independently.</p>
+        </div>
+        <div class="about-sidebar">
+          <div class="quote-box">
+            <p>“Rigorous research guidance builds a student's ability to think critically and communicate precisely—not simply to complete a manuscript.”</p>
+            <div class="quote-author">Educational Philosophy</div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- Section 2: Mentorship & Services -->
+    <section class="section" id="mentorship"><div class="wrap">
+      <div class="section-head">
+        <div class="kicker">02 / Mentorship</div>
+        <div>
+          <h2>Support across key phases of independent research.</h2>
+          <p class="section-intro">Individual sessions are adapted to each student's interests and experience, focusing on durable scientific communication and analytical skills.</p>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Question Formulation</h3>
+          <p>Refining broad curiosity into focused, tractable research questions in Mathematics, Computer Science, or Physics.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Literature Synthesis</h3>
+          <p>Learning how to search academic databases, read papers critically, evaluate existing methods, and synthesize sources.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Academic Writing</h3>
+          <p>Structuring technical manuscripts, refining scientific arguments, improving logical flow, and mastering LaTeX or Markdown.</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>Methodological Guidance</h3>
+          <p>Structuring analytical plans, evaluating computational experiments, and addressing mathematical modeling challenges.</p>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>Project Architecture</h3>
+          <p>Setting milestones, structuring lab notebook records, and maintaining steady momentum on independent projects.</p>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>Manuscript Feedback</h3>
+          <p>In-depth, constructive editorial reviews of research proposals, project reports, internship submissions, and draft papers.</p>
+        </article>
+      </div>
+
+      <!-- Structured Program Feature -->
+      <div class="prog-track">
+        <div class="prog-header">
+          <div class="prog-title">
+            <h4>12-Session Independent Research Program</h4>
+            <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">A structured, milestone-driven pathway for deep research exploration.</p>
+          </div>
+          <span class="prog-tag">Comprehensive Track</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h5>Topic & Scope</h5>
+            <p>Sessions 1–3: Literature search, question narrowing, feasibility assessment, and initial research brief.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h5>Design & Review</h5>
+            <p>Sessions 4–6: Methodological design, source critical reading, and structured literature synthesis.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h5>Drafting & Analysis</h5>
+            <p>Sessions 7–9: Developing methodology sections, outlining findings, and initial manuscript construction.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h5>Refine & Present</h5>
+            <p>Sessions 10–12: Revision, academic writing polish, formatting, and presenting findings clearly.</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- Section 3: Experience & Background -->
+    <section class="section" id="experience"><div class="wrap">
+      <div class="section-head">
+        <div class="kicker">03 / Experience</div>
+        <div>
+          <h2>Academic grounding & mentoring experience.</h2>
+          <p class="section-intro">Combining formal university instruction, ongoing computational research, and individual high school coaching.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="item">
+          <div class="date">August 2026 – Present</div>
+          <h3>Academic Writing Coach</h3>
+          <div class="org">Rise Research</div>
+          <p>Mentoring high school students on academic writing, literature reviews, and scientific paper structure across STEM domains.</p>
+          <ul>
+            <li>One-to-one coaching on manuscript clarity, argumentation, and structure.</li>
+            <li>Guided multiple international students through rigorous writing revisions.</li>
+            <li>Focus on developing independent academic writing voices.</li>
+          </ul>
+        </article>
+        <article class="item">
+          <div class="date">Teaching Experience</div>
+          <h3>Teaching Fellow / Graduate Assistant</h3>
+          <div class="org">Ashoka University · Computer Science Department</div>
+          <p>Appointed under Professor Subhasis Banerjee (former HOD, IIT Delhi CS & Ashoka CS) for Quantitative Reasoning and Mathematical Thinking (88-student cohort).</p>
+          <ul>
+            <li>Led problem-solving discussions and tutorial sessions.</li>
+            <li>Designed and graded question papers and assessments.</li>
+            <li>Coordinated teaching logistics alongside a fellow TF and two teaching assistants.</li>
+          </ul>
+        </article>
+        <article class="item">
+          <div class="date">Research Internship · June – July 2026</div>
+          <h3>Research Intern</h3>
+          <div class="org">Inria–I3S (MARIANNE Team), France</div>
+          <p>Research internship focused on opinion mining and natural language processing for multilingual argumentation.</p>
+          <ul>
+            <li>Contributed to developing <em>Vartav</em>, a Hindi-language argumentative dataset.</li>
+            <li>Explored neural language models and debate mining architectures.</li>
+          </ul>
+        </article>
+        <article class="item">
+          <div class="date">2024 – Present</div>
+          <h3>Integrated PhD Student (M.Sc. Exit Track)</h3>
+          <div class="org">Ashoka University</div>
+          <p>Completing coursework and master's thesis in Computer Science with a focus on Natural Language Processing (NLP).</p>
+          <ul>
+            <li>Research exposure in machine learning and computational astrophysics.</li>
+            <li>Working on neural modeling and text representation.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <div class="cred-grid">
+          <div class="cred-card">
+            <div class="sub">Undergraduate</div>
+            <h4>B.Sc. (Hons.) Mathematics</h4>
+            <p>St. Stephen's College, University of Delhi (CGPA 8.79). Minor focus in Computer Science.</p>
+          </div>
+          <div class="cred-card">
+            <div class="sub">Fellowship</div>
+            <h4>Professor Nagpaul Fellowship</h4>
+            <p>Recipient of the research fellowship on two distinct occasions for academic performance.</p>
+          </div>
+          <div class="cred-card">
+            <div class="sub">Computational Work</div>
+            <h4>Machine Learning Exposure</h4>
+            <p>Work connecting neural networks to astrophysical data (Galaxy Zoo 2 Challenge).</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- Section 4: FAQ -->
+    <section class="section" id="faq"><div class="wrap">
+      <div class="section-head">
+        <div class="kicker">04 / FAQ</div>
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-intro">Answers to common questions from students and families regarding scheduling, expectations, and engagement scope.</p>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Who is this mentorship for?</h4>
+          <p>Motivated high school students interested in Mathematics, Computer Science, or Physics who want to explore research beyond typical school curricula, build academic writing skills, or work on independent research projects.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What are your academic integrity guidelines?</h4>
+          <p>All work remains the student's own. I provide feedback, literature guidance, structural critique, and teaching—but I do not write, rewrite, or generate content for students. My goal is to teach authentic research skills.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How are sessions scheduled across time zones?</h4>
+          <p>I work with students globally. Scheduling is coordinated using online calendar tools to accommodate students in North America, Europe, Asia, and other regions.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How do we start working together?</h4>
+          <p>We begin with a complimentary 30-minute introductory call to understand the student's background, academic interests, project goals, and timeline to ensure a mutually beneficial fit.</p>
+        </div>
+      </div>
+
+      <!-- Note for Parents -->
+      <div class="parents-note">
+        <div class="parents-badge">For Parents</div>
+        <p>Research mentorship helps students cultivate long-term academic independence, analytical thinking, and scientific communication. I maintain regular, transparent communication regarding milestones and progress, ensuring all efforts strictly adhere to academic integrity standards.</p>
+      </div>
+    </div></section>
+
+    <!-- Section 5: Contact & Form -->
+    <section class="section" id="contact"><div class="wrap">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="kicker">05 / Contact</div>
+          <h2>Let's discuss your research ideas.</h2>
+          <p>Whether you have a specific topic in mind or are looking to find a solid research direction, feel free to send an enquiry or book an introductory conversation.</p>
+          
+          <div class="contact-methods">
+            <div class="method-card">
+              <span class="method-tag">Direct Email</span>
+              <span class="method-title">Primary Professional Contact</span>
+              <span class="method-val"><a href="mailto:shubhamagarwal1879@gmail.com">shubhamagarwal1879@gmail.com</a></span>
+              <span class="method-val" style="font-size: 12px; color: var(--muted);">Academic: <a href="mailto:shubham.agarwal_phd24@ashoka.edu.in">shubham.agarwal_phd24@ashoka.edu.in</a></span>
+            </div>
             
+            <div class="method-card">
+              <span class="method-tag">Introductory Call</span>
+              <span class="method-title">30-Minute Discovery Consultation</span>
+              <span class="method-val">Discuss goals, expectations, and research interest areas.</span>
+              <!-- Replace the href below with your personal Google Calendar Appointment Schedule URL -->
+              <a class="method-link" href="https://calendar.google.com/calendar/appointments/schedules" target="_blank" rel="noopener">Book on Google Calendar ↗</a>
+            </div>
+          </div>
         </div>
-        <h3 style="color: #56b6c2;">What I did:</h3>
-        <p>
-            I started by manually clicking and annotating <strong>50 specific corners</strong> on the building facade to create my "ground truth." Then, I ran the <strong>CV2 Harris Corner detector</strong> on the image. Since the detector gives a score for every pixel, I had to test it against 10 different thresholds to see how "picky" the algorithm should be.
-        </p>
 
-        <div style="text-align: center; margin: 30px 0;">
-            <img src="Harris_corners.png" alt="Harris Grid" style="width: 100%; border-radius: 8px; border: 1px solid #3e4451;">
-            <p style="font-size: 0.85em; color: #828997; margin-top: 10px;">I plotted the detections (Red) against my clicks (Green). As the threshold goes up, the noise disappears.</p>
+        <!-- Contact Form -->
+        <div class="form-box">
+          <h3 style="font: normal 22px var(--serif); margin: 0 0 20px;">Send an Enquiry</h3>
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <!-- Replace with your free Web3Forms access key from https://web3forms.com -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" content="New Research Mentorship Enquiry">
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required placeholder="e.g. Alex Chen">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required placeholder="e.g. alex@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="role">Are you a student or parent?</label>
+              <select id="role" name="role" required>
+                <option value="student">Student</option>
+                <option value="parent">Parent</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="subject-area">Primary Subject of Interest</label>
+              <select id="subject-area" name="subject-area" required>
+                <option value="mathematics">Mathematics</option>
+                <option value="computer-science">Computer Science</option>
+                <option value="physics">Physics / Interdisciplinary</option>
+                <option value="other">Other / Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project goals or interests</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Tell me briefly about what you are interested in exploring..."></textarea>
+            </div>
+
+            <button class="btn form-submit" type="submit">Submit Enquiry</button>
+          </form>
         </div>
+      </div>
+    </div></section>
+  </main>
 
-        <h3 style="color: #56b6c2;">What I observed:</h3>
-        <p>
-            When I plotted the <strong>Precision-Recall curve</strong>, I got an <strong>AUC of 0.0028</strong>. At first, that number seemed tiny! But when I looked closer at my grid, I realized why. The Harris detector is incredibly sensitive; it was picking up every single brick texture and reflection on the glass. 
-        </p>
-       <div style="text-align: center; margin: 30px 0;">
-            <img src="precision.png" alt="Precision-Recall curve" style="width: 100%; border-radius: 8px; border: 1px solid #3e4451;">
-            <p style="font-size: 0.85em; color: #828997; margin-top: 10px;">High Recall but precision tanked due to abundant False Positives</p>
-        </div>
-        <p>
-            Because I only annotated 50 "main" corners, all those other mathematically correct corners were marked as "False Positives," which tanked my precision. It was an interesting lesson in how human intuition and raw math don't always align in computer vision.
-        </p>
-    </article>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-top">
+      <span>© 2026 Shubham Agarwal</span>
+      <span>Research Mentorship · Academic Writing Coaching · Online Globally</span>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Educational Notice & Scope:</strong> Private mentorship and writing coaching are educational support services intended to build independent research skills, critical analysis, and technical communication proficiency. Mentorship does not guarantee journal publication, research competition awards, or university admission, and does not provide ghostwriting or academic misrepresentation.
+    </div>
+  </div></footer>
 
-    <article>
-        <h2 style="color: #d19a66; border-left: 4px solid #d19a66; padding-left: 15px;">Part B: The Mulch Stack & The SIFT Paradox</h2>
-        <p>
-            In the second part, I worked with a sequence of 19 images showing a camera moving around a stack of mulch bags. Things got interesting halfway through when a large tree trunk moved directly between the camera and the stack.
-        </p>
-        <div style="text-align: center; margin: 30px 0;">
-            <img src="SIFT.png" alt="SIFT" style="width: 100%; border-radius: 8px; border: 1px solid #3e4451;">
-            
-        </div>
-        <h3 style="color: #56b6c2;">The Matching Experiment:</h3>
-        <p>
-            I used <strong>SIFT</strong> to extract features and matched them in two ways: first between consecutive frames (the natural order) and then between 19 pairs of random frames.
-        </p>
-
-        <table style="width: 100%; border-collapse: collapse; margin: 25px 0; background-color: #282c34; border-radius: 8px; overflow: hidden;">
-            <thead>
-                <tr style="border-bottom: 2px solid #3e4451; text-align: left;">
-                    <th style="padding: 15px;">My Results</th>
-                    <th style="padding: 15px;">Consecutive Pairs</th>
-                    <th style="padding: 15px;">Random Pairs</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid #3e4451;">
-                    <td style="padding: 15px; color: #e06c75;">Total Matching Cost</td>
-                    <td style="padding: 15px;">1,534,980</td>
-                    <td style="padding: 15px;">1,462,135</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #3e4451;">
-                    <td style="padding: 15px; color: #98c379;">Average Matches</td>
-                    <td style="padding: 15px;">7,718.6</td>
-                    <td style="padding: 15px;">5,569.1</td>
-                </tr>
-                <tr>
-                    <td style="padding: 15px; color: #61afef;">Avg. Cost per Match</td>
-                    <td style="padding: 15px;">209.24</td>
-                    <td style="padding: 15px;">264.63</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h3 style="color: #56b6c2;">Answering the Big "Why":</h3>
-        <p>
-            Wait!  Why was my <strong>Total Cost</strong> higher for consecutive frames? It felt like a mistake at first! But then I noticed the <strong>Match Count</strong>. 
-        </p>
-        <p>
-            Because consecutive images look so similar, SIFT found way more matches (over 2,000 more!). Since the total cost is just the sum of all distances, more matches naturally create a bigger number. The <em>real</em> proof is in the <strong>Average Cost per Match</strong>: 
-        </p>
-        <ul style="list-style-type: square; padding-left: 40px;">
-            <li><strong>Consecutive (209.24):</strong> Low average distance means the features matched very accurately.</li>
-            <li><strong>Random (264.63):</strong> High average distance shows the descriptors were struggling to find similarities.</li>
-        </ul>
-        <p>
-            <strong>The Tree Factor:</strong> I also noticed a huge spike in cost when the tree trunk appeared. The tree bark has a completely different texture than the mulch bags. SIFT was forced to match "bark" to "plastic," which led to high Euclidean distances and poor matching quality.
-        </p>
-    </article>
-
-    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #3e4451; font-size: 0.9em; text-align: center;">
-        <p>Curious about the math? Check out the <a href="https://github.com/Shubh-1879/shubh-1879.github.io/blob/main/code.ipynb" target="_blank" style="color: #61afef; text-decoration: none; font-weight: bold;">Full Jupyter Notebook here</a>.</p>
-    </footer>
-</section>
+</body>
+</html>
