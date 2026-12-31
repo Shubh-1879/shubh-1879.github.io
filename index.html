@@ -43,7 +43,7 @@
       --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -236,13 +236,71 @@
     .card h3 { font: normal 21px/1.3 var(--serif); margin: 18px 0 10px; font-weight: 500; }
     .card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.6; }
 
+    /* Tracks & Rates Grid */
+    .tracks-block { margin-top: 48px; }
+    .tracks-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .tracks-header h3 { font: normal 26px/1.25 var(--serif); margin: 0; }
+    .tracks-note { font-size: 12.5px; color: var(--muted); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tier-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--green);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier-card.featured {
+      background: var(--tint-sage);
+      border-color: var(--tint-sage-border);
+      border-top-color: var(--green);
+    }
+    .tier-card.sprint {
+      background: var(--tint-sand);
+      border-color: var(--tint-sand-border);
+      border-top-color: #6b5b45;
+    }
+    .tier-card.consult {
+      background: var(--tint-slate);
+      border-color: var(--tint-slate-border);
+      border-top-color: #365261;
+    }
+    .tier-badge {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .tier-card h4 { font: normal 22px/1.25 var(--serif); margin: 0; }
+    .price-line { font-family: var(--serif); font-size: 32px; color: var(--ink); line-height: 1.1; }
+    .price-line span { font-family: var(--sans); font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .tier-fit { font-size: 13px; color: var(--ink); margin: 0; }
+    .tier-list { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .tier-list li { margin-bottom: 6px; }
+
+    /* Boundaries & Payment Box */
+    .boundaries-box {
+      margin-top: 24px;
+      background: rgba(255, 254, 250, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px 32px;
+    }
+    .boundaries-box h4 { font: normal 20px/1.3 var(--serif); margin: 0 0 12px; }
+    .boundaries-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 32px; }
+    .boundaries-grid p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .boundaries-grid strong { color: var(--ink); }
+
     /* Program Architecture */
     .prog-track {
       background: linear-gradient(135deg, var(--tint-sage) 0%, var(--tint-sand) 100%);
       border: 1px solid var(--tint-sage-border);
       padding: 40px;
       border-radius: 6px;
-      margin-top: 40px;
+      margin-top: 32px;
       box-shadow: 0 4px 16px rgba(37, 74, 62, 0.03);
     }
     .prog-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(37, 74, 62, 0.14); padding-bottom: 24px; margin-bottom: 28px; }
@@ -370,7 +428,8 @@
       .hero-img-container { max-width: 380px; order: -1; }
       .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
+      .cards, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .boundaries-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .timeline { grid-template-columns: 1fr; }
       .cred-grid { grid-template-columns: repeat(2, 1fr); }
@@ -382,7 +441,7 @@
     @media(max-width: 580px) {
       .topbar { height: 70px; }
       nav { display: none; }
-      .cards { grid-template-columns: 1fr; }
+      .cards, .pricing-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .cred-grid { grid-template-columns: 1fr; }
       .hero h1 { letter-spacing: -1px; }
@@ -411,7 +470,7 @@
         <p class="lead">I work with motivated students exploring mathematics, computer science, and physics—helping them formulate rigorous questions, develop research workflows, and communicate technical ideas with clarity.</p>
         <div class="actions">
           <a class="btn" href="#contact">Book introductory call</a>
-          <a class="btn secondary" href="#mentorship">Explore mentorship tracks</a>
+          <a class="btn secondary" href="#mentorship">Tracks &amp; rates</a>
         </div>
       </div>
       <div class="hero-img-container">
@@ -494,12 +553,68 @@
         </article>
       </div>
 
+      <!-- Tracks, Rates & Scope Boundaries -->
+      <div class="tracks-block" id="tracks">
+        <div class="tracks-header">
+          <h3>Tracks, Rates &amp; Scope</h3>
+          <span class="tracks-note">Founding cohort rates · All sessions are live 1-on-1 calls</span>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="tier-card featured">
+            <div class="tier-badge">Full Project · Most Popular</div>
+            <h4>12-Session Research Track</h4>
+            <div class="price-line">$600 <span>/ 12 live hrs</span></div>
+            <p class="tier-fit"><strong>Best for:</strong> Students starting from an idea who want to finalize the research question, run experiments, draft the paper, and reach submission readiness.</p>
+            <ul class="tier-list">
+              <li>12 live 1-hour 1-on-1 sessions</li>
+              <li>Live code &amp; Overleaf/LaTeX walkthroughs</li>
+              <li>Target venue/journal selection guidance</li>
+            </ul>
+          </article>
+
+          <article class="tier-card sprint">
+            <div class="tier-badge">Draft &amp; Polish</div>
+            <h4>6-Session Sprint</h4>
+            <div class="price-line">$380 <span>/ 6 live hrs</span></div>
+            <p class="tier-fit"><strong>Best for:</strong> Students who already have an idea and preliminary work or a working draft and want focused guidance to polish and prepare for submission.</p>
+            <ul class="tier-list">
+              <li>6 live 1-hour 1-on-1 sessions</li>
+              <li>Argument structure, clarity &amp; formatting</li>
+              <li>Submission checklist &amp; venue guidance</li>
+            </ul>
+          </article>
+
+          <article class="tier-card consult">
+            <div class="tier-badge">Targeted Check-In</div>
+            <h4>Single Consultation</h4>
+            <div class="price-line">$75 <span>/ 1 live hr</span></div>
+            <p class="tier-fit"><strong>Best for:</strong> Students with a near-final paper wanting a focused check on a specific section or method.</p>
+            <ul class="tier-list">
+              <li>1 live 1-hour 1-on-1 session</li>
+              <li>Cannot cover a full paper or full scoping</li>
+              <li>Book 2–3 sessions for full review/topic selection</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="boundaries-box">
+          <h4>Boundaries, Publication Support &amp; Payments</h4>
+          <div class="boundaries-grid">
+            <p><strong>Live Reviews Only:</strong> Code debugging, Overleaf/LaTeX edits, and draft feedback happen live inside scheduled calls. Brief text check-ins are fine, but unlimited async edits or weekend paper markups are not included.</p>
+            <p><strong>Publication Guidance:</strong> Venue selection and formatting advice are included at no extra fee inside the 12- and 6-session tracks. Journal acceptance is not guaranteed, and any external APC/publication fees are paid separately.</p>
+            <p><strong>Ownership &amp; Integrity:</strong> Students own their research and writing. I mentor and critique—no ghostwriting or co-authorship.</p>
+            <p><strong>Payments:</strong> Billed upfront before Session 1 via <strong>Wise</strong> (USD, EUR, GBP, SGD) or <strong>direct bank transfer</strong> (INR for India-based students).</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Structured Program Feature -->
       <div class="prog-track">
         <div class="prog-header">
           <div class="prog-title">
             <h4>12-Session Independent Research Program</h4>
-            <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">A structured, milestone-driven pathway for deep research exploration.</p>
+            <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">A structured, milestone-driven pathway conducted across live 1-on-1 sessions.</p>
           </div>
           <span class="prog-tag">Comprehensive Track</span>
         </div>
@@ -512,12 +627,12 @@
           <div class="step">
             <div class="step-num">02</div>
             <h5>Design & Review</h5>
-            <p>Sessions 4–6: Methodological design, source critical reading, and structured literature synthesis.</p>
+            <p>Sessions 4–6: Methodological design, source critical reading, and live discussion of synthesis notes.</p>
           </div>
           <div class="step">
             <div class="step-num">03</div>
             <h5>Drafting & Analysis</h5>
-            <p>Sessions 7–9: Developing methodology sections, outlining findings, and initial manuscript construction.</p>
+            <p>Sessions 7–9: Developing methodology sections, outlining findings, and live manuscript review.</p>
           </div>
           <div class="step">
             <div class="step-num">04</div>
@@ -619,7 +734,7 @@
         </div>
         <div class="faq-item">
           <h4>What are your academic integrity guidelines?</h4>
-          <p>All work remains the student's own. I provide feedback, literature guidance, structural critique, and teaching—but I do not write, rewrite, or generate content for students. My goal is to teach authentic research skills.</p>
+          <p>All work remains the student's own. I provide feedback, literature guidance, structural critique, and live coaching—but I do not write, rewrite, or generate content for students.</p>
         </div>
         <div class="faq-item">
           <h4>How are sessions scheduled across time zones?</h4>
@@ -627,7 +742,7 @@
         </div>
         <div class="faq-item">
           <h4>How do we start working together?</h4>
-          <p>We begin with a complimentary 30-minute introductory call to understand the student's background, academic interests, project goals, and timeline to ensure a mutually beneficial fit.</p>
+          <p>We begin with a complimentary 30-minute discovery call to understand the student's background, academic interests, project goals, and timeline to confirm fit before choosing a track.</p>
         </div>
       </div>
 
@@ -658,7 +773,6 @@
               <span class="method-tag">Introductory Call</span>
               <span class="method-title">30-Minute Discovery Consultation</span>
               <span class="method-val">Discuss goals, expectations, and research interest areas.</span>
-              <!-- Replace the href below with your personal Google Calendar Appointment Schedule URL -->
               <a class="method-link" href="https://calendar.app.google/rUg6j4TVYDN7cMiQ9" target="_blank" rel="noopener">Book on Google Calendar ↗</a>
             </div>
           </div>
